@@ -1,0 +1,222 @@
+[
+  {
+    "id": "yield-curve",
+    "source": "FRED",
+    "series": "T10Y3MM",
+    "frequency": "MONTHLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": ["12M_CHANGE"],
+    "target": "PEAK",
+    "description": "U.S. 10-year minus 3-month term spread.",
+    "interpretation": "A narrowing or inverted spread indicates a weaker term structure."
+  },
+  {
+    "id": "sloos",
+    "source": "FRED/ALFRED",
+    "series": "DRTSCILM",
+    "frequency": "QUARTERLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": ["4Q_CHANGE"],
+    "target": "PEAK",
+    "description": "Bank lending standards from the Federal Reserve Senior Loan Officer Opinion Survey.",
+    "interpretation": "A higher value means a larger net share of banks are tightening lending standards."
+  },
+  {
+    "id": "corporate-credit-spread",
+    "source": "FRED",
+    "series": "BAA10YM",
+    "frequency": "MONTHLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": ["6M_CHANGE"],
+    "target": "PEAK",
+    "description": "Corporate-bond credit risk premium relative to lower-risk interest rates.",
+    "interpretation": "A wider spread indicates greater financing pressure and risk premium."
+  },
+  {
+    "id": "housing-permits",
+    "source": "FRED",
+    "series": "PERMIT",
+    "frequency": "MONTHLY",
+    "primaryTransform": "YOY",
+    "diagnosticTransforms": ["6M_ANNUALIZED"],
+    "target": "PEAK",
+    "description": "Housing permits.",
+    "interpretation": "Persistent weakening indicates deterioration in housing activity and financing conditions."
+  },
+  {
+    "id": "housing-starts",
+    "source": "FRED",
+    "series": "HOUST",
+    "frequency": "MONTHLY",
+    "primaryTransform": "YOY",
+    "diagnosticTransforms": ["6M_ANNUALIZED"],
+    "target": "PEAK",
+    "description": "Housing starts.",
+    "interpretation": "Persistent weakening indicates deterioration in housing activity and financing conditions."
+  },
+  {
+    "id": "nfci",
+    "source": "FRED",
+    "series": "NFCI",
+    "frequency": "WEEKLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": ["6M_CHANGE"],
+    "target": "PEAK",
+    "description": "Chicago Fed National Financial Conditions Index.",
+    "interpretation": "A higher index indicates relatively tighter financial conditions."
+  },
+  {
+    "id": "anfci",
+    "source": "FRED",
+    "series": "ANFCI",
+    "frequency": "WEEKLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": ["6M_CHANGE"],
+    "target": "PEAK",
+    "description": "Chicago Fed Adjusted National Financial Conditions Index.",
+    "interpretation": "A higher index indicates relatively tighter financial conditions."
+  },
+  {
+    "id": "fed-policy-rate",
+    "source": "FRED",
+    "series": "FEDFUNDS",
+    "frequency": "MONTHLY",
+    "primaryTransform": "12M_CHANGE",
+    "diagnosticTransforms": ["LEVEL"],
+    "target": "PEAK",
+    "description": "Federal funds effective rate.",
+    "interpretation": "A rising policy rate indicates tighter monetary conditions."
+  },
+  {
+    "id": "real-policy-rate",
+    "source": "derived",
+    "series": "FEDFUNDS-CPIAUCSL",
+    "frequency": "MONTHLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": ["6M_CHANGE"],
+    "target": "PEAK",
+    "description": "Federal funds rate minus CPI inflation.",
+    "interpretation": "A higher real policy rate indicates tighter real monetary conditions."
+  },
+  {
+    "id": "cpi",
+    "source": "FRED",
+    "series": "CPIAUCSL",
+    "frequency": "MONTHLY",
+    "primaryTransform": "YOY",
+    "diagnosticTransforms": ["6M_ANNUALIZED"],
+    "target": "PEAK",
+    "description": "Consumer Price Index.",
+    "interpretation": "Higher inflation indicates stronger price pressure."
+  },
+  {
+    "id": "core-cpi",
+    "source": "FRED",
+    "series": "CPILFESL",
+    "frequency": "MONTHLY",
+    "primaryTransform": "YOY",
+    "diagnosticTransforms": ["6M_ANNUALIZED"],
+    "target": "PEAK",
+    "description": "Core Consumer Price Index.",
+    "interpretation": "Higher core inflation indicates stronger underlying price pressure."
+  },
+  {
+    "id": "m2-growth",
+    "source": "FRED",
+    "series": "M2SL",
+    "frequency": "MONTHLY",
+    "primaryTransform": "YOY",
+    "diagnosticTransforms": ["6M_ANNUALIZED"],
+    "target": "PEAK",
+    "description": "M2 money stock growth.",
+    "interpretation": "Higher growth indicates faster broad-money expansion."
+  },
+  {
+    "id": "real-m2-growth",
+    "source": "derived",
+    "series": "M2SL/CPIAUCSL",
+    "frequency": "MONTHLY",
+    "primaryTransform": "YOY",
+    "diagnosticTransforms": ["6M_ANNUALIZED"],
+    "target": "PEAK",
+    "description": "Inflation-adjusted M2 growth.",
+    "interpretation": "Higher growth indicates faster real broad-money expansion."
+  },
+  {
+    "id": "bank-credit-growth",
+    "source": "FRED",
+    "series": "H8B1001NCBCMG",
+    "frequency": "MONTHLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": [],
+    "target": "PEAK",
+    "description": "Commercial bank credit growth.",
+    "interpretation": "Higher values indicate faster bank-credit expansion."
+  },
+  {
+    "id": "ci-loan-growth",
+    "source": "FRED",
+    "series": "H8B1023NCBCMG",
+    "frequency": "MONTHLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": [],
+    "target": "PEAK",
+    "description": "Commercial and industrial loan growth.",
+    "interpretation": "Higher values indicate faster business-loan expansion."
+  },
+  {
+    "id": "fed-balance-sheet",
+    "source": "FRED",
+    "series": "WALCL",
+    "frequency": "WEEKLY",
+    "primaryTransform": "YOY",
+    "diagnosticTransforms": ["6M_CHANGE"],
+    "target": "PEAK",
+    "description": "Federal Reserve balance sheet assets.",
+    "interpretation": "Higher growth indicates faster Fed balance-sheet expansion."
+  },
+  {
+    "id": "net-liquidity",
+    "source": "derived",
+    "series": "WALCL-WTREGEN-RRPONTSYD",
+    "frequency": "WEEKLY/DAILY",
+    "primaryTransform": "12M_CHANGE",
+    "diagnosticTransforms": ["6M_CHANGE"],
+    "target": "PEAK",
+    "description": "Fed balance sheet minus Treasury General Account and reverse repo balances.",
+    "interpretation": "Higher values indicate greater net liquidity by the fixed definition."
+  },
+  {
+    "id": "credit-to-gdp-gap",
+    "source": "BIS",
+    "series": "WS_CREDIT_GAP / US / Private non-financial / All lenders / Credit-to-GDP gaps (actual-trend)",
+    "frequency": "QUARTERLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": [],
+    "target": "PEAK",
+    "description": "Deviation of private non-financial-sector credit-to-GDP from its long-run trend.",
+    "interpretation": "A widening positive gap indicates stronger credit expansion relative to trend."
+  },
+  {
+    "id": "dsr",
+    "source": "BIS",
+    "series": "WS_DSR / Q.US.P",
+    "frequency": "QUARTERLY",
+    "primaryTransform": "LEVEL",
+    "diagnosticTransforms": ["4Q_CHANGE"],
+    "target": "PEAK",
+    "description": "Share of private non-financial-sector income used for interest and principal payments.",
+    "interpretation": "A rise relative to its own history indicates a higher debt-service burden."
+  },
+  {
+    "id": "us-capital-flow",
+    "source": "FRED",
+    "series": "FORLTTOTALNET69995",
+    "frequency": "QUARTERLY",
+    "primaryTransform": "12M_ROLLING_SUM",
+    "diagnosticTransforms": ["12M_CHANGE"],
+    "target": "PEAK",
+    "description": "U.S. long-term securities net capital flow.",
+    "interpretation": "A higher rolling sum indicates stronger net long-term capital inflow."
+  }
+]
