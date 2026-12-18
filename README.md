@@ -19,7 +19,10 @@ npm start
 
 ## 测试
 
+回测脚本的自测依赖 Python 第三方库，请先安装：
+
 ```sh
+python3 -m pip install -r research/requirements.txt
 npm test
 ```
 
